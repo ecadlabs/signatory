@@ -8,7 +8,7 @@ const FeatureList = [
 			<>Signatory signs your Tezos Ops while protecting your private keys in HSMs, Cloud KMS, or TEEs</>
 		),
 		link: {
-			title: 'Get Started',
+			title: 'View docs',
 			url: '/docs/start',
 		},
 		Image: require('../../../static/img/signatory-hero-img.png').default,

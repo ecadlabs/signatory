@@ -75,6 +75,10 @@ __docusaurus {
 	background: var(--ifm-color-primary) !important;
 }
 
+.main-wrapper {
+	position: relative;
+}
+
 .main-wrapper:before {
 	content: ' ';
 	top: 0;
@@ -164,10 +168,9 @@ __docusaurus {
 	}
 }
 .navbar--fixed-top {
-	position: absolute;
-	width: 100%;
-	top: 0;
-	left: 0;
+	// Keep the navbar over the hero but below the announcement as it wraps.
+	position: relative;
+	margin-bottom: calc(-1 * var(--ifm-navbar-height));
 }
 
 .header-github-link:before {

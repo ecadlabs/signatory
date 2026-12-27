@@ -10,10 +10,14 @@ sidebar_label: Getting Started
 [yubi]: https://www.yubico.com/products/hardware-security-module/
 [hashicorp]: https://developer.hashicorp.com/vault/docs/secrets/transit
 
-:::caution Maintenance Status
-Following the Tezos Foundation's decision to end funding for Signatory in January 2026 (and decline a minimal maintenance-only proposal), ECAD Labs has wound down active Tezos protocol maintenance. Four months after our [June 2026 announcement](https://forum.tezosagora.org/t/signatory-remote-signer-end-of-ecad-labs-maintenance/7093), there remains no transition plan or alternative from the core teams for institutional HSM, Cloud KMS, or TEE (`tz4`/BLS) custody.
+:::warning End of maintenance
+**ECAD Labs no longer maintains Signatory.** Operators should not expect security patches, dependency updates, bug fixes or compatibility testing for future Tezos protocol upgrades.
 
-To avoid leaving production operators exposed to recent Go stdlib and network vulnerabilities, ECAD Labs published [**`v1.4.1`**](https://github.com/ecadlabs/signatory/releases/tag/v1.4.1) (October 2026) at our own expense. However, we do not ship untested security claims: **`v1.4.1` is validated through `PtTALLiN` (`octez-v24.4`) and has not been tested by ECAD Labs against the Ushuaia (`PsUshuai`) protocol.** See the [Agora thread](https://forum.tezosagora.org/t/signatory-remote-signer-end-of-ecad-labs-maintenance/7093) for context and migration options, or contact [info@ecadlabs.com](mailto:info@ecadlabs.com) for commercial support.
+We published [v1.4.1](https://github.com/ecadlabs/signatory/releases/tag/v1.4.1) in October 2026 as a one-time security update. Ongoing maintenance did not resume. ECAD Labs validated v1.4.1 through Tallinn (`PtTALLiN`, `octez-v24.4`) and did not test it against Ushuaia (`PsUshuai`).
+
+Existing operators should assess their exposure and plan for independent maintenance or migration. We do not recommend new production deployments without a maintenance plan.
+
+See our [June 2026 announcement](https://forum.tezosagora.org/t/signatory-remote-signer-end-of-ecad-labs-maintenance/7093) for background and migration options. For commercial support enquiries, contact [info@ecadlabs.com](mailto:info@ecadlabs.com).
 :::
 
 ## What is Signatory
