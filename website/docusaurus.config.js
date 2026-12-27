@@ -12,6 +12,13 @@ module.exports = {
 	},
 	themes: ['@docusaurus/theme-mermaid'],
 	themeConfig: {
+		announcementBar: {
+			id: 'end-of-maintenance',
+			content: '<strong>ECAD Labs no longer maintains Signatory.</strong> <a href="https://github.com/ecadlabs/signatory/issues/845">Read the notice for operators</a>',
+			backgroundColor: '#ffe8ae',
+			textColor: '#1a1e44',
+			isCloseable: false,
+		},
 		mermaid: {
 			theme: {light: 'default', dark: 'dark'},
 		},

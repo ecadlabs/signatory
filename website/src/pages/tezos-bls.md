@@ -5,17 +5,19 @@ description: Signatory is a protocol-aware Tezos remote signer with first-class 
 
 # Signatory for Tezos BLS
 
-:::caution Maintenance Status
-Following the Tezos Foundation's decision to end funding for Signatory in January 2026 (and decline a minimal maintenance-only proposal), ECAD Labs has wound down active Tezos protocol maintenance. Four months after our [June 2026 announcement](https://forum.tezosagora.org/t/signatory-remote-signer-end-of-ecad-labs-maintenance/7093), there remains no transition plan or alternative from the core teams for institutional HSM, Cloud KMS, or TEE (`tz4`/BLS) custody.
+:::warning End of maintenance
+**ECAD Labs no longer maintains Signatory.** Operators should not expect security patches, dependency updates, bug fixes or compatibility testing for future Tezos protocol upgrades.
 
-To avoid leaving production operators exposed to recent Go stdlib and network vulnerabilities, ECAD Labs published [**`v1.4.1`**](https://github.com/ecadlabs/signatory/releases/tag/v1.4.1) (October 2026) at our own expense. However, we do not ship untested security claims: **`v1.4.1` is validated through `PtTALLiN` (`octez-v24.4`) and has not been tested by ECAD Labs against the Ushuaia (`PsUshuai`) protocol.** See the [Agora thread](https://forum.tezosagora.org/t/signatory-remote-signer-end-of-ecad-labs-maintenance/7093) for context and migration options, or contact [info@ecadlabs.com](mailto:info@ecadlabs.com) for commercial support.
+We published [v1.4.1](https://github.com/ecadlabs/signatory/releases/tag/v1.4.1) in October 2026 as a one-time security update. Ongoing maintenance did not resume. ECAD Labs validated v1.4.1 through Tallinn (`PtTALLiN`, `octez-v24.4`) and did not test it against Ushuaia (`PsUshuai`).
+
+Existing operators should assess their exposure and plan for independent maintenance or migration. We do not recommend new production deployments without a maintenance plan.
+
+See our [June 2026 announcement](https://forum.tezosagora.org/t/signatory-remote-signer-end-of-ecad-labs-maintenance/7093) for background and migration options. For commercial support enquiries, contact [info@ecadlabs.com](mailto:info@ecadlabs.com).
 :::
 
 **The remote signer for tz4 keys that need to live in a cloud-grade trusted execution environment, with policy, watermarks, and audit built in.**
 
-Tezos consensus supports BLS12-381 via tz4 keys, introduced in the Seoul protocol and carried forward in every protocol since. Bakers opt in by registering a tz4 consensus key; the active committee runs mixed, with tz1 / tz2 / tz3 and tz4 delegates side by side while the ecosystem migrates. If you're planning that migration and your keys belong in cloud infrastructure, Signatory is built for it.
-
-Signatory is built and maintained by ECAD Labs, the team behind Taquito and the Go BLS12-381 bindings the Tezos ecosystem runs on.
+Tezos consensus supports BLS12-381 via tz4 keys, introduced in the Seoul protocol and carried forward in every protocol since. Bakers opt in by registering a tz4 consensus key; the active committee runs mixed, with tz1 / tz2 / tz3 and tz4 delegates side by side while the ecosystem migrates.
 
 ---
 
@@ -108,15 +110,13 @@ For home bakers, the new generation of Raspberry Pi signers is a reasonable answ
 
 ---
 
-## Who builds Signatory
+## Project history
 
-Signatory is built and continuously maintained by [ECAD Labs](https://ecadlabs.com/), and has been the remote signer of record for institutional Tezos deployments across exchanges, custodians, and validators-at-scale for years. The same team also maintains [Taquito](https://taquito.io/), the Tezos TypeScript SDK; [go-pkcs11](https://github.com/ecadlabs/go-pkcs11), the Go PKCS#11 bindings used across the ecosystem; and [goblst](https://github.com/ecadlabs/goblst), the Go BLS12-381 bindings. The BLS expertise behind this page isn't incidental; it's the curve we've been shipping production code against for years.
-
-Commercial support, protocol validation, managed deployments, and custom backend integrations are available on request.
+[ECAD Labs](https://ecadlabs.com/) developed Signatory and [announced the end of maintenance](https://github.com/ecadlabs/signatory/issues/845) in 2026.
 
 ---
 
-## Get started
+## Documentation and source
 
 - **Docs:** [Signatory documentation](/docs/start)
 - **Source:** [github.com/ecadlabs/signatory](https://github.com/ecadlabs/signatory)

@@ -7,9 +7,9 @@ const FeatureList = [
 		steps: [
 			{
 				icon: require('../../../static/img/hand.svg').default,
-				title: 'Easy to start, trivial to secure',
+				title: 'Key storage options',
 				description:
-					'Start by prototyping with an on-disk key; move to HSMs, Cloud KMS, or TEEs when ready.',
+					'Signatory works with HSMs, Cloud KMS and TEEs. On-disk keys are for development and testing.',
 			},
 			{
 				icon: require('../../../static/img/book.svg').default,
@@ -47,42 +47,19 @@ function Feature({ steps }) {
 		<div className={styles.content}>
 			<div className={styles.maintenanceNotice}>
 				<div className={styles.maintenanceHeader}>
-					<span className={styles.maintenanceBadge}>Maintenance Status</span>
+					<span className={styles.maintenanceBadge}>End of maintenance</span>
 				</div>
 				<p>
-					Following the Tezos Foundation&apos;s decision to end funding for Signatory in January 2026 (and decline a minimal maintenance-only proposal), ECAD Labs has wound down active Tezos protocol maintenance. Four months after our{' '}
-					<a
-						href="https://forum.tezosagora.org/t/signatory-remote-signer-end-of-ecad-labs-maintenance/7093"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						June 2026 announcement
-					</a>
-					, there remains no transition plan or alternative from the core teams for institutional HSM, Cloud KMS, or TEE (<code>tz4</code>/BLS) custody.
+					<strong>ECAD Labs no longer maintains Signatory.</strong> Operators should not expect security patches, dependency updates, bug fixes or compatibility testing for future Tezos protocol upgrades.
 				</p>
 				<p>
-					To avoid leaving production operators exposed to recent Go stdlib and network vulnerabilities, ECAD Labs published{' '}
-					<a
-						href="https://github.com/ecadlabs/signatory/releases/tag/v1.4.1"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<strong><code>v1.4.1</code></strong>
-					</a>{' '}
-					(October 2026) at our own expense. However, we do not ship untested security claims:{' '}
-					<strong>
-						<code>v1.4.1</code> is validated through <code>PtTALLiN</code> (<code>octez-v24.4</code>) and has not been tested by ECAD Labs against the Ushuaia (<code>PsUshuai</code>) protocol.
-					</strong>{' '}
-					See the{' '}
-					<a
-						href="https://forum.tezosagora.org/t/signatory-remote-signer-end-of-ecad-labs-maintenance/7093"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Agora thread
-					</a>{' '}
-					for context and migration options, or contact{' '}
-					<a href="mailto:info@ecadlabs.com">info@ecadlabs.com</a> for commercial support.
+					We published <a href="https://github.com/ecadlabs/signatory/releases/tag/v1.4.1">v1.4.1</a> in October 2026 as a one-time security update. Ongoing maintenance did not resume.
+				</p>
+				<p>
+					Existing operators should assess their exposure and plan for independent maintenance or migration. We do not recommend new production deployments without a maintenance plan.
+				</p>
+				<p>
+					See our <a href="https://forum.tezosagora.org/t/signatory-remote-signer-end-of-ecad-labs-maintenance/7093">June 2026 announcement</a> for background and migration options. For commercial support enquiries, contact <a href="mailto:info@ecadlabs.com">info@ecadlabs.com</a>.
 				</p>
 			</div>
 			<div className={styles.simpleStepsContainer}>
